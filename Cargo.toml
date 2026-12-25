@@ -1,0 +1,24 @@
+[package]
+name = "gesta-iac-infisical"
+description = "An Infisical secret source for gesta-iac: one environment's secrets, downloaded when a run starts."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/gesta-rs/gesta-iac-infisical"
+documentation = "https://docs.rs/gesta-iac-infisical"
+keywords = ["gesta", "infisical", "secrets", "iac"]
+exclude = ["/.github", "/release-plz.toml", "/rust-toolchain.toml", "/rustfmt.toml"]
+
+[workspace]
+members = ["fake-http"]
+
+# Native only. HTTP runs on the caller's tokio runtime.
+[dependencies]
+gesta-iac = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+fake-http = { path = "fake-http" }
+tokio = { version = "1", default-features = false, features = ["rt", "macros"] }
