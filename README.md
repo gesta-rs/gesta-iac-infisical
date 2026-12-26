@@ -6,11 +6,12 @@ downloads one environment's secrets, and the program's lookups are answered from
 
 ```toml
 [dependencies]
-gesta-iac-infisical = "0.1"
+gesta-iac-infisical = "0.2"
 ```
 
 | `gesta-iac-infisical` | `gesta-iac` |
 |---|---|
+| 0.2 | 0.4 |
 | 0.1 | 0.3 |
 
 ## Read an environment
@@ -82,7 +83,7 @@ This crate was called `gesta-infisical` up to 0.2.0. Change its name in two plac
 
 | | Before | After |
 |---|---|---|
-| `Cargo.toml` | `gesta-infisical = "0.2"` | `gesta-iac-infisical = "0.1"` |
+| `Cargo.toml` | `gesta-infisical = "0.2"` | `gesta-iac-infisical = "0.2"` |
 | Rust | `gesta_infisical::Infisical` | `gesta_iac_infisical::Infisical` |
 
 The type and its methods are the same, and the variables 0.2.0 read still work. Two things are new:
@@ -91,7 +92,7 @@ The type and its methods are the same, and the variables 0.2.0 read still work. 
   another tool, check that it names the instance you want.
 - `INFISICAL_MACHINE_IDENTITY_ID` logs in with an OIDC token when no other credential is set.
 
-It needs `gesta-iac` 0.3, so move the other gesta crates to 0.3 at the same time.
+Use `gesta-iac` 0.4 and providers built for that engine version in the same stack.
 
 ## Tests
 
